@@ -71,3 +71,13 @@ Workflows are tested by consuming repositories. To test locally:
 - `martoc/action-helm-build` - Helm chart build action
 - `martoc/action-helm-deploy` - Helm chart deployment action
 - `martoc/action-release` - GitHub release action
+
+## Tagging and validation
+
+`main.yml` calls `martoc/workflow-github-actions`' `publish.yml@v1`, which runs this repository's own
+`make init` and `make validate` before it tags and releases. `make validate` runs
+`tests/validate-workflows.py`: every file under `.github/` must parse, every workflow needs a
+trigger and jobs, and every composite action a `runs` section. A commit that fails gets no tag.
+
+v1 has no `github-actions.yml`. Pointing the workflow at it fails as a workflow file error and
+nothing is tagged.
