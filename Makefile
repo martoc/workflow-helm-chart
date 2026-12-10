@@ -4,7 +4,7 @@
 # is tagged, so a commit that fails these gets no tag.
 
 init:
-	python3 -c 'import yaml' || pip install pyyaml==6.0.3
+	python3 -c 'import yaml' || python3 -m pip install pyyaml==6.0.3
 
 validate:
 	python3 tests/validate-workflows.py
